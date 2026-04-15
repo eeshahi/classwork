@@ -12,11 +12,21 @@ def place_order(inventory_items : list, item_id : str, quantity : int, orders:li
     #check the existing inventory for the item
     if item: 
         if item['quantity'] >= quantity:
-            orders.append(
-                {
-                    "order_id": str(uuid.uuid4())
-                }
-            )
+            item['stock'] = item['quantity'] - quantity
+            total = quantity *item['unit_price']
+            new_order = {
+                "order_id": str(uuid.uuid4()),
+                "item_id": item_id,
+                "quantity": quantity,
+                "status": "placed",
+                "total": total
+            }
+            orders.append(new_order)
+            #orders.append(
+                #{
+                    #"order_id": str(uuid.uuid4())
+                #}
+            #)
             # if we have enough inventory then reduce the inventory 
 
             #then place the order
